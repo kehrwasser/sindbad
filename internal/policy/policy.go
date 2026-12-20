@@ -7,20 +7,20 @@ import (
 )
 
 type Policy struct {
-    Name string `yaml:"name"`
+	Name     string         `yaml:"name"`
+	Approval ApprovalPolicy `yaml:"approval"`
 }
 
 func Load(path string) (*Policy, error) {
-    data, err := os.ReadFile(path)
-    if err != nil {
-        return nil, err
-    }
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
 
-    var p Policy
+	var p Policy
+	if err := yaml.Unmarshal(data, &p); err != nil {
+		return nil, err
+	}
 
-    if err := yaml.Unmarshal(data, &p); err != nil {
-        return nil, err
-    }
-
-    return &p, nil
+	return &p, nil
 }

@@ -9,24 +9,27 @@ import (
 )
 
 func newVerifyCommand() *cobra.Command {
-    var policyPath string
+	var policyPath string
 
-    cmd := &cobra.Command{
-        Use: "verify",
-        RunE: func(cmd *cobra.Command, args []string) error {
-            p, err := policy.Load(policyPath)
-            if err != nil {
-                return err
-            }
+	cmd := &cobra.Command{
+		Use: "verify",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			p, err := policy.Load(policyPath)
+			if err != nil {
+				return err
+			}
 
-            fmt.Println(p.Name)
+			fmt.Println(p.Name)
+			for _, action := range p.Approval.Required {
+				fmt.Println("Approval required:", action)
+			}
 
-            return nil
-        },
-    }
+			return nil
+		},
+	}
 
-    cmd.Flags().StringVar(&policyPath, "policy", "", "Policy file")
-    cmd.MarkFlagRequired("policy")
+	cmd.Flags().StringVar(&policyPath, "policy", "", "Policy file")
+	cmd.MarkFlagRequired("policy")
 
-    return cmd
+	return cmd
 }

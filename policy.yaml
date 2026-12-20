@@ -1,1 +1,6 @@
 name: example-policy
+
+approval:
+  required:
+    - deployment
+    - external-communication
